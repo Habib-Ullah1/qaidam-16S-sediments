@@ -7,22 +7,28 @@
 #          results/NCM_Summer_results.csv, results/NCM_Winter_results.csv,
 #          results/NCM_fit_statistics.csv
 # Expected: Summer m = 0.00829, R2 = 0.173; Winter m = 0.0100, R2 = 0.148
-# Run from the repository root:  Rscript scripts/08_neutral_model_Figure6.R
+# Run:  Rscript scripts/08_neutral_model_Figure6.R  (from any folder)
 # ==========================================================================
-library(tidyverse)
-library(minpack.lm)
-library(Hmisc)
-library(stats4)
-library(patchwork)
-library(scales)
+# Work from the repository root, wherever the script is started from
+local({
+  a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
+  if (length(f) == 1) setwd(normalizePath(file.path(dirname(f), "..")))
+  else if (basename(getwd()) == "scripts") setwd("..")
+})
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(minpack.lm))
+suppressPackageStartupMessages(library(Hmisc))
+suppressPackageStartupMessages(library(stats4))
+suppressPackageStartupMessages(library(patchwork))
+suppressPackageStartupMessages(library(scales))
 
 # ==========================================================================
-# 0. PAGE GEOMETRY AND TYPE -- the block you edit
+# 0. Page geometry and type
 # ==========================================================================
 PAGE_W <- 180 / 25.4   # Frontiers double-column width (180 mm), inches
 PAGE_H <- 9.2      # printable height (used only for the fit check)
 BASE   <- 9        # pt, the TRUE printed size of the axis text
-FONT   <- "sans"
+FONT   <- "Arial"   # Helvetica-like; falls back to the default sans font if absent
 INK    <- "black"
 
 PANEL_ASPECT   <- 0.92   # panel height / panel width
@@ -41,8 +47,7 @@ metadata_file      <- "data/metadata/sample_metadata.tsv"
 
 for (f in c(feature_table_file, metadata_file)) {
   if (!file.exists(f)) stop("Input not found: ", f,
-                            "\nEdit the paths in block 0. The feature table has 12,948 ASVs x 17 samples ",
-                            "and the metadata needs SampleID, Season and Type columns.")
+                            "\nThe metadata needs SampleID, Season and Type columns.")
 }
 
 # ==========================================================================
@@ -66,7 +71,7 @@ cat("Sediment samples:", nrow(otu_mat), "| ASVs:", ncol(otu_mat), "\n")
 print(table(metadata$Season))
 
 # ==========================================================================
-# 2. Sloan NCM fit (unchanged maths -- this reproduces your published values)
+# 2. Sloan NCM fit
 # ==========================================================================
 sncm.fit <- function(spp, stats = TRUE) {
   options(warn = -1)
@@ -187,7 +192,7 @@ res_summer <- run_ncm_for_group("Summer", show_y = TRUE)
 res_winter <- run_ncm_for_group("Winter", show_y = FALSE)
 
 # ==========================================================================
-# 4. The legend, built ONCE (no cowplot::get_legend, no guide collection)
+# 4. One shared legend
 # ==========================================================================
 legend_df <- data.frame(x = 1, y = 1,
                         Category = factor(CAT_LEVELS, levels = CAT_LEVELS))
@@ -207,9 +212,7 @@ p_legend <- ggplot(legend_df, aes(x = x, y = y, colour = Category)) +
     plot.margin      = margin(0, 0, 0, 0)
   )
 
-# heights c(1, 0): patchwork divides PANEL space only and adds each plot's
-# legend on top, so any height here would insert an empty panel above the
-# legend and open a white band.
+# heights c(1, 0): the legend row takes only the height of the legend itself
 combined <- (res_summer$plot | res_winter$plot) / p_legend +
   plot_layout(heights = c(1, 0))
 
@@ -250,4 +253,3 @@ bind_rows(cbind(mutate(res_summer$stats, Season = "Summer"), cnt(res_summer)),
   write_csv(file.path(results_dir, "NCM_fit_statistics.csv"))
 
 cat("Saved to:", output_dir, "\n")
-cat("Built at final printed size -- place at 100%, do not rescale.\n")

@@ -13,7 +13,7 @@ tested: pH, moisture, Cl-, Na+, K+, Mg2+ and Ca2+ (pore-water ions in mg/L).
 NO3- is excluded (summer values constant at ~2.0 g/L, a suspected analytical
 artefact) and the H1 Na+ value is excluded (charge imbalance); see the README.
 Drawn at 180 mm wide (Frontiers double column); export at 300 dpi.
-Run from the repository root:  python3 scripts/03b_envfit_Figure3.py
+Run:  python scripts/03b_envfit_Figure3.py  (from any folder)
 """
 import os, numpy as np, csv, matplotlib as mpl
 mpl.use("Agg")
@@ -25,7 +25,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 DATA = os.path.join(REPO, "data")
 RES  = os.path.join(REPO, "results")
 OUT  = os.path.join(REPO, "figures", "main")
-mpl.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"],  # list = per-glyph fallback for superscripts
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # silence missing-font notes
+mpl.rcParams.update({"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"],  
                      "pdf.fonttype": 42, "ps.fonttype": 42, "axes.linewidth": 0.9})
 INK, MUTED, GRID = "#1C2429", "#5C6A73", "#E8ECEF"
 SUM_C, WIN_C, SIG, NSIG = "#C8761F", "#1F5A80", "#B5443F", "#9AA6AE"

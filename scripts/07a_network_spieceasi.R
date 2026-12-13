@@ -5,8 +5,14 @@
 # Outputs: data/derived/network/{Summer,Winter}/{edges.tsv,nodes.tsv,summary.txt}
 # Cleaned from re-analysis/R-Analysis/co-occurrence/co-occurrence_part1.R: only the
 # input/output paths and column names were changed; all settings are as published.
-# Run from the repository root:  Rscript scripts/07a_network_spieceasi.R
+# Run:  Rscript scripts/07a_network_spieceasi.R  (from any folder)
 
+# Work from the repository root, wherever the script is started from
+local({
+  a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
+  if (length(f) == 1) setwd(normalizePath(file.path(dirname(f), "..")))
+  else if (basename(getwd()) == "scripts") setwd("..")
+})
 suppressPackageStartupMessages({
   pkgs <- c("readr","dplyr","tidyr","stringr","phyloseq","SpiecEasi","igraph","tibble","purrr")
   for (p in pkgs) {
@@ -15,7 +21,7 @@ suppressPackageStartupMessages({
   }
 })
 
-message("==> Starting co-occurrence network pipeline (safe mode)")
+message("==> Starting co-occurrence network pipeline")
 
 # ---- Config ----
 otu_file <- "data/qiime2/feature-table_sediments.tsv"
@@ -131,7 +137,7 @@ metadata_tbl <- readr::read_tsv(metadata_file, show_col_types = FALSE)
 stop_if(!("SampleID" %in% names(metadata_tbl)), "Metadata missing 'SampleID'.")
 stop_if(!("Season" %in% names(metadata_tbl)),   "Metadata missing 'Season'.")
 
-# ✅ ADDED: Filter to sediment samples only
+# Sediment samples only
 metadata_tbl <- metadata_tbl %>%
   dplyr::filter(Type == "Sediment") %>%
   dplyr::mutate(SampleID = clean_id(as.character(SampleID)))
@@ -175,7 +181,7 @@ filter_ps_for_network <- function(ps_in, min_prev, min_total) {
   phyloseq::prune_taxa(keep_tot, x)
 }
 
-# ---- SpiecEasi runner (safe mode) ----
+# ---- SpiecEasi runner ----
 run_spieceasi <- function(ps_in, season, out_base, seed) {
   dir_create(out_base)
   stop_if(phyloseq::nsamples(ps_in) < 4, sprintf("Too few samples (%d) for season '%s'.", phyloseq::nsamples(ps_in), season))
@@ -233,7 +239,7 @@ run_spieceasi <- function(ps_in, season, out_base, seed) {
   }
 
   if (is.null(se)) {
-    message(sprintf("   ❌ SpiecEasi failed for season %s. Skipping export.", season))
+    message(sprintf("   SpiecEasi failed for season %s. Skipping export.", season))
     return(invisible(NULL))
   }
 

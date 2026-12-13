@@ -5,7 +5,7 @@ Inputs  data/qiime2/feature-table_sediments.tsv (DADA2 ASV counts, not rarefied)
         data/qiime2/taxonomy_GTDB.tsv (QIIME2 classify-sklearn, GTDB classifier)
 Outputs figures/main/Figure4.{pdf,png,tiff}, results/season_means_phylum_class.tsv
 Drawn at 180 mm wide (Frontiers double column), 300 dpi.
-Run from the repository root:  python3 scripts/04_taxonomy_Figure4.py
+Run:  python scripts/04_taxonomy_Figure4.py  (from any folder)
 """
 import csv, os, numpy as np, matplotlib as mpl
 mpl.use("Agg")
@@ -16,7 +16,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 Q    = os.path.join(REPO, "data", "qiime2")
 RES  = os.path.join(REPO, "results")
 OUT  = os.path.join(REPO, "figures", "main")
-mpl.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"],
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # silence missing-font notes
+mpl.rcParams.update({"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"],
                      "pdf.fonttype": 42, "ps.fonttype": 42, "axes.linewidth": 0.9})
 INK, MUTED, GRID = "#1C2429", "#5C6A73", "#E3E9ED"
 

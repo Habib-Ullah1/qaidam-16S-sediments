@@ -1,0 +1,28 @@
+# Software for re-creating every figure and table in this repository.
+#   conda env create -f environment.yml
+#   conda activate qaidam16s
+# Works on macOS (Intel and Apple silicon), Linux and Windows.
+# QIIME2 (step 01) and SpiecEasi/phyloseq (step 07a) are not included: their outputs are
+# already in data/, see README "Optional steps".
+name: qaidam16s
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - pillow
+  - r-base=4.4
+  - r-tidyverse
+  - r-vegan
+  - r-patchwork
+  - r-minpack.lm
+  - r-hmisc
+  - r-igraph
+  - r-ggraph
+  - r-ggrepel
+  - r-indicspecies
+  - r-scales
+  - r-ragg

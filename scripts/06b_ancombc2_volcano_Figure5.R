@@ -4,7 +4,13 @@
 #         term, reference level = Summer; one row per ASV; lfc is NA for ASVs that
 #         were filtered out before testing)
 # Output: figures/main/Figure5.{pdf,png,tiff}  (180 mm wide, 300 dpi)
-# Run from the repository root:  Rscript scripts/06b_ancombc2_volcano_Figure5.R
+# Run:  Rscript scripts/06b_ancombc2_volcano_Figure5.R  (from any folder)
+# Work from the repository root, wherever the script is started from
+local({
+  a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
+  if (length(f) == 1) setwd(normalizePath(file.path(dirname(f), "..")))
+  else if (basename(getwd()) == "scripts") setwd("..")
+})
 suppressMessages({library(tidyverse)})
 BASE <- 9; W <- 180 / 25.4; H <- 4.3
 
@@ -48,6 +54,7 @@ p <- ggplot(out, aes(lfc, -log10(q_val))) +
         plot.margin = margin(4, 4, 4, 4))
 
 dir.create("figures/main", showWarnings = FALSE, recursive = TRUE)
-ggsave("figures/main/Figure5.pdf", p, width = W, height = H, device = cairo_pdf, bg = "white")
+tryCatch(ggsave("figures/main/Figure5.pdf", p, width = W, height = H, device = cairo_pdf, bg = "white"),
+         error = function(e) ggsave("figures/main/Figure5.pdf", p, width = W, height = H, device = "pdf", bg = "white"))
 ggsave("figures/main/Figure5.png", p, width = W, height = H, dpi = 300, bg = "white")
 ggsave("figures/main/Figure5.tiff", p, width = W, height = H, dpi = 300, compression = "lzw", bg = "white")

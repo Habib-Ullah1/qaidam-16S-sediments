@@ -2,43 +2,26 @@
 # Inputs : data/derived/network/{summer,winter}/{edges,nodes,summary}
 # Outputs: figures/supplementary/FigureS1.{pdf,png,tiff}, results/network_summary.tsv
 # Needs ggraph (CRAN). Cleaned from Figures-updated/Scripts/Figure4-6.R (thesis Figure 4-6);
-# only paths changed. Run from the repository root:  Rscript scripts/07b_network_FigureS1.R
-# ==========================================================================
-# Co-occurrence networks, Summer vs Winter (SpiecEasi) -- part 2, figure
-# Replaces co-occurrence_part2.R. Part 1 is unchanged; run it first.
-#
-# LAYOUT REBUILD (legend was clipped, space poorly used)
-#   A single-column legend of 22 phyla plus the degree keys needs about
-#   6.65 in of height in a 6.8 in figure, so it overflowed and was cut off
-#   at both ends. It also ate a quarter of the width while the panels were
-#   squeezed and the summary table floated in white space.
-#   Now: the legend runs along the BOTTOM in 5 rows x ~5 columns (1.4 in
-#   tall, 8.1 in wide), which suits a landscape page, and the panels take
-#   the full width. The summary table is gone -- its numbers are in each
-#   panel's subtitle, where they belong.
-#
-# EARLIER FIXES, retained
-#   [1] The "label only the top 10 hubs" filter never ran: labels <- V(g)$Genus
-#       is unnamed, so names(labels) was NULL and the subset was a no-op.
-#       Every named node got labelled (~40/panel). Fixed by naming the vector.
-#   [2] The panels had independent node-size scales (Summer 5-20, Winter
-#       4-16), so equal dot sizes meant different degrees. Now shared.
-#   Type is built at final printed size; palette is distinct rather than
-#   Set2 interpolated; NA relabelled "Unassigned"; summary read from part 1;
-#   edge_density() replaces deprecated graph.density().
-# ==========================================================================
+# only paths changed. Run:  Rscript scripts/07b_network_FigureS1.R  (from any folder)
+# Co-occurrence networks, summer vs winter (SpiecEasi output from 07a). Built at final
+# printed size (10 x 5.6 in, landscape); hub taxa labelled, node-size scale shared by
+# both panels, one legend along the bottom.
 
-library(tidyverse)
-library(igraph)
-library(ggraph)
-library(patchwork)
+# Work from the repository root, wherever the script is started from
+local({
+  a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
+  if (length(f) == 1) setwd(normalizePath(file.path(dirname(f), "..")))
+  else if (basename(getwd()) == "scripts") setwd("..")
+})
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(igraph))
+suppressPackageStartupMessages(library(ggraph))
+suppressPackageStartupMessages(library(patchwork))
 
 # ==========================================================================
-# 0. PAGE GEOMETRY AND TYPE -- the block you edit
+# 0. Page geometry and type
 # ==========================================================================
-# A4 landscape, 25 mm margins = 10.2 x 6.9 in. This figure needs landscape.
-# PAGE_H is 5.6 not 6.9: the network blob is about 0.82x the panel width, so a
-# taller page just adds a dead band above the legend (measured at 1.38 in).
+# Landscape page; 5.6 in tall fits the two networks plus the legend.
 PAGE_W <- 10.0
 PAGE_H <- 5.6
 BASE   <- 9          # pt, true printed size of legend text
@@ -48,14 +31,12 @@ INK    <- "black"
 N_LABELS   <- 10     # hub taxa labelled per panel
 NODE_RANGE <- c(1.5, 5.8)   # drawn node diameter range
 EDGE_ALPHA <- 0.18
-# ggplot expands each panel by 5% per side by default, which met in the middle
-# as 0.45 in of air between the two networks against 0.15 in outer margins.
 PANEL_EXPAND <- 0.02
 LEG_NROW   <- 5      # rows in the bottom legend; 4 is wider, 6 is taller
 LAYOUT_SEED <- 42
 
 # Set to e.g. 5 to lump phyla with fewer than 5 nodes (across both networks)
-# into "Other phyla". 0 = keep every phylum, which is the current figure.
+# into "Other phyla". 0 = keep every phylum (as published).
 MIN_NODES_PHYLUM <- 0
 
 base_dir   <- "data/derived/network"
@@ -102,13 +83,13 @@ if (MIN_NODES_PHYLUM > 0) {
 }
 
 # ==========================================================================
-# 2. [1] Hub labels -- the fix
+# 2. Hub labels (top N nodes by degree)
 # ==========================================================================
 label_top_nodes <- function(g, n = N_LABELS) {
   deg <- degree(g)
   top_nodes <- names(sort(deg, decreasing = TRUE))[seq_len(min(n, length(deg)))]
   labels <- V(g)$Genus
-  names(labels) <- V(g)$name        # <-- WITHOUT THIS the filter below is a no-op
+  names(labels) <- V(g)$name
   blank <- is.na(labels) | trimws(labels) == ""
   fb <- V(g)$Feature.ID
   if (!is.null(fb)) labels[blank] <- fb[blank] else labels[blank] <- ""
@@ -125,7 +106,7 @@ cat("Hub labels drawn -- Summer:", sum(V(g_summer)$label != ""),
     "(fewer means some hubs had no usable genus name)\n")
 
 # ==========================================================================
-# 3. [2] Shared scales across BOTH panels
+# 3. Shared scales across both panels
 # ==========================================================================
 deg_limits <- range(c(degree(g_summer), degree(g_winter)))
 deg_breaks <- unique(round(pretty(deg_limits, n = 4)))
@@ -154,7 +135,7 @@ stopifnot(!any(is.na(phylum_colors[phylum_levels])))
 cat("Phyla in legend:", length(phylum_levels), "\n")
 
 # ==========================================================================
-# 4. Summary values -- from part 1, shown in the subtitles (no floating table)
+# 4. Summary values from 07a, shown in the panel subtitles
 # ==========================================================================
 read_summary <- function(dir, g, season) {
   f <- file.path(dir, "summary.txt")
@@ -166,7 +147,7 @@ read_summary <- function(dir, g, season) {
     }
   }
   warning(season, ": summary.txt not readable at '", f,
-          "'. Sample count shown as NA -- re-run part 1.")
+          "'. Sample count shown as NA; run 07a_network_spieceasi.R first.")
   tibble(Season = season, Samples = NA_integer_, Taxa = vcount(g),
          Edges = ecount(g), Density = round(edge_density(g), 4))
 }
@@ -220,18 +201,8 @@ p_summer <- plot_network(g_summer, "Summer", "a")
 p_winter <- plot_network(g_winter, "Winter", "b")
 
 # ==========================================================================
-# 6. The legend, built ONCE as its own plot
+# 6. One shared legend, built as its own plot (the dummy points are clipped away)
 # ==========================================================================
-# Earlier versions used plot_layout(guides = "collect"). Under ggplot2 >= 3.5
-# (the guide system was rewritten there) patchwork failed to deduplicate the
-# two panels' identical guides and drew the legend TWICE, so the combined
-# block overflowed the page and was clipped at both ends. Collection is now
-# removed entirely: the panels carry no legend, and a single dummy plot
-# supplies the one legend. Duplication is impossible by construction, on any
-# ggplot2 version.
-#
-# The dummy points sit at (0, 0) while the panel is clipped to (1, 2), so
-# nothing is drawn -- only the legend survives.
 legend_df <- data.frame(
   Phylum = factor(phylum_levels, levels = phylum_levels),
   degree = rep(deg_breaks, length.out = length(phylum_levels))
@@ -267,10 +238,7 @@ p_legend <- ggplot(legend_df, aes(x = 0, y = 0, fill = Phylum, size = degree)) +
     plot.margin       = margin(0, 0, 0, 0)
   )
 
-# patchwork's `heights` divide the PANEL space only; a plot's legend is added
-# on top of its panel. Giving the legend plot any panel height therefore
-# inserted an invisible empty panel above the legend -- that was the ~0.85 in
-# white band. Zero panel height: the legend row is exactly the legend.
+# heights c(1, 0): the legend row takes only the height of the legend itself
 LEG_FRAC <- 0
 combined <- (p_summer | p_winter) / p_legend +
   plot_layout(heights = c(1, 0))
@@ -301,6 +269,8 @@ if (PAGE_W < 9) {
 }
 cat("=============================================\n\n")
 
+dir.create(out_path, showWarnings = FALSE, recursive = TRUE)
+dir.create("results", showWarnings = FALSE)
 out_base <- file.path(out_path, "FigureS1")
 tryCatch(
   ggsave(paste0(out_base, ".pdf"), combined, width = PAGE_W, height = PAGE_H,
@@ -311,10 +281,9 @@ tryCatch(
            device = "pdf", bg = "white")
   })
 ggsave(paste0(out_base, ".png"), combined, width = PAGE_W, height = PAGE_H,
-       dpi = 600, bg = "white")
+       dpi = 300, bg = "white")
 ggsave(paste0(out_base, ".tiff"), combined, width = PAGE_W, height = PAGE_H,
-       dpi = 600, compression = "lzw", bg = "white")
+       dpi = 300, compression = "lzw", bg = "white")
 
 write_tsv(summary_tbl, file.path("results", "network_summary.tsv"))
 cat("Saved to:", out_path, "\n")
-cat("Built at final printed size -- place at 100% on a LANDSCAPE page.\n")

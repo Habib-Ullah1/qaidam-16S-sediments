@@ -5,3 +5,4 @@ raw/
 .DS_Store
 .Rhistory
 __pycache__/
+figures/main/Figure1.tiff

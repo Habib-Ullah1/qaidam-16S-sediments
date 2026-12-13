@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Sensitivity test for Figure 2: Kruskal-Wallis between campaigns with and without the
 low-evenness winter sample H1 (Results: Shannon p = 0.062, Pielou p = 0.042 without H1).
-Input data/derived/alpha_diversity.tsv. Run from the repository root."""
+Input data/derived/alpha_diversity.tsv.
+Run:  python scripts/02b_alpha_without_H1.py  (from any folder)"""
+import os
 import pandas as pd
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from scipy.stats import kruskal
 a = pd.read_csv("data/derived/alpha_diversity.tsv", sep="\t")
 for metric in sorted(a.metric.unique()):

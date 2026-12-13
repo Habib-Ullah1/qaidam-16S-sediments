@@ -9,7 +9,7 @@ Kruskal-Wallis test (tie-corrected) in each panel. Metrics were computed in QIIM
   D  Pielou's evenness               p = 0.022
 Input   data/derived/alpha_diversity.tsv
 Outputs figures/main/Figure2.{pdf,png,tiff}  (180 mm wide, 300 dpi)
-Run from the repository root:  python3 scripts/02_alpha_diversity_Figure2.py
+Run:  python scripts/02_alpha_diversity_Figure2.py  (from any folder)
 """
 import pandas as pd, numpy as np, matplotlib as mpl, os, math
 mpl.use("Agg")
@@ -19,7 +19,8 @@ from matplotlib.lines import Line2D
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SRC  = os.path.join(REPO, "data", "derived", "alpha_diversity.tsv")
 OUT  = os.path.join(REPO, "figures", "main")
-mpl.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"],
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # silence missing-font notes
+mpl.rcParams.update({"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"],
                      "pdf.fonttype": 42, "ps.fonttype": 42, "axes.linewidth": 0.9})
 
 INK, MUTED, GRID = "#1C2429", "#5C6A73", "#E3E9ED"

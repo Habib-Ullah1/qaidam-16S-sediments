@@ -21,16 +21,18 @@ data/
   distance_matrices/dm_*.tsv        QIIME2 Bray-Curtis, Jaccard (rarefied) and weighted UniFrac (unrarefied)
   derived/alpha_diversity.tsv       QIIME2 alpha metrics (Shannon, observed, Pielou rarefied; Faith PD unrarefied)
   derived/network/{summer,winter}/  SpiecEasi network edges, nodes and summary
-scripts/                            run every script from the repository root
+scripts/                            each script can be run from any folder (paths are set from the script's location)
 results/                            tables written by the scripts
-figures/main, figures/supplementary 300 dpi figures as submitted (180 mm wide); Figure 1 is included as a JPEG preview (the 450 dpi TIFF is in the submission files)
+figures/main, figures/supplementary 300 dpi figures (180 mm wide; Figure S1 10 x 5.6 in); Figure 1 is 450 dpi, JPEG tracked here (the TIFF is written locally, not tracked)
+run_all.sh                          re-creates every figure in one step
+environment.yml                     conda environment (Python and R packages) for run_all.sh
 ```
 
 ## Scripts, in order
 
 | Script | Produces | Manuscript |
 |---|---|---|
-| `00_Figure1_assemble.py` | `figures/main/Figure1` from the DEM map and field photographs (photographs not included in the repository) | Figure 1 |
+| `00_Figure1_assemble.py` | `figures/main/Figure1` from the DEM map and field photographs (not included in the repository; read from `../../Figure1_QaidamMapandFigures` or `--panels <folder>`) | Figure 1 |
 | `original_hpc/` | Original HPC QIIME2 job scripts (paths removed), provenance for step 01 | Methods |
 | `01_qiime2_pipeline.sh` | ASV table, taxonomy, tree, diversity metrics | Methods |
 | `02_alpha_diversity_Figure2.py` | `figures/main/Figure2` | Figure 2 |
@@ -47,12 +49,34 @@ figures/main, figures/supplementary 300 dpi figures as submitted (180 mm wide); 
 | `07c_network_modularity_null.R` | `results/network_modularity.tsv` | Results |
 | `08_neutral_model_Figure6.R` | `figures/main/Figure6`, `results/NCM_*.csv` | Figure 6 |
 
+## Re-creating the figures
+
+On macOS or Linux, with [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or Anaconda installed:
+
+```bash
+cd qaidam-16S-sediments
+conda env create -f environment.yml     # first time only, 5-15 minutes
+conda activate qaidam16s
+bash run_all.sh                         # Figures 1-6 and S1
+bash run_all.sh --stats                 # also re-run PERMANOVA/PERMDISP first
+```
+
+Figures are written to `figures/main` and `figures/supplementary` (TIFF, PDF and PNG).
+Any single script can also be run on its own, e.g. `python scripts/04_taxonomy_Figure4.py`
+or `Rscript scripts/08_neutral_model_Figure6.R`.
+
+Optional steps, not run by `run_all.sh` because their outputs are already in the repository:
+`01_qiime2_pipeline.sh` (needs QIIME2 and the raw reads), `07a_network_spieceasi.R` (needs
+SpiecEasi and phyloseq; long run), `05_indicator_species.R`/`05b_indicator_tables_Table2.py`
+and `07c_network_modularity_null.R` (permutation and Louvain results can differ slightly
+between package versions).
+
 ## Software
 
 QIIME2 2023.5 (DADA2, q2-feature-classifier, q2-phylogeny, q2-diversity).
 R 4.4 with vegan, tidyverse, patchwork, minpack.lm, Hmisc, igraph, indicspecies,
-ANCOMBC, phyloseq, SpiecEasi, ggraph and ggrepel. Python 3 with numpy, pandas,
-matplotlib and Pillow.
+ANCOMBC, phyloseq, SpiecEasi, ggraph and ggrepel. Python 3 with numpy, pandas, scipy,
+matplotlib and Pillow. `environment.yml` installs everything needed for `run_all.sh`.
 
 ## Notes on the data
 

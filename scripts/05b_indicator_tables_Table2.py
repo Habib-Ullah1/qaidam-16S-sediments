@@ -7,9 +7,11 @@ Outputs results/indicator_species_ASV.tsv  (Supplementary Table S2)
         results/Table2_indicators.tsv      (Table 2: IndVal >= 0.981 and p <= 0.007, n = 32)
 Mean relative abundance (%) is the mean, over the samples of each campaign, of the ASV's
 share of that sample's reads in the unrarefied table.
-Run from the repository root:  python3 scripts/05b_indicator_tables_Table2.py
+Run:  python scripts/05b_indicator_tables_Table2.py  (from any folder)
 """
+import os
 import pandas as pd
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SUM = ["C2","C3","C5","C6","C7","C9","C10"]; WIN = ["H1","H2","H3","H4","H5","H6"]
 mp  = pd.read_csv("results/indicator_species_multipatt.csv")
 ft  = pd.read_csv("data/qiime2/feature-table_sediments.tsv", sep="\t", index_col=0)

@@ -8,7 +8,13 @@
 # The table reported in the paper (results/indicator_species_ASV.tsv, Supplementary
 # Table S2) adds mean relative abundances and flags the 32 ASVs with IndVal >= 0.981
 # and p <= 0.007.
-# Run from the repository root:  Rscript scripts/05_indicator_species.R
+# Run:  Rscript scripts/05_indicator_species.R  (from any folder)
+# Work from the repository root, wherever the script is started from
+local({
+  a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grep("^--file=", a)])
+  if (length(f) == 1) setwd(normalizePath(file.path(dirname(f), "..")))
+  else if (basename(getwd()) == "scripts") setwd("..")
+})
 suppressMessages({library(indicspecies); library(dplyr); library(readr); library(tibble)})
 set.seed(42)
 ft  <- read_tsv("data/qiime2/feature-table_sediments.tsv", show_col_types = FALSE)
