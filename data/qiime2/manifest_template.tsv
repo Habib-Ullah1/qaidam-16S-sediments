@@ -1,0 +1,14 @@
+sample-id	forward-absolute-filepath	reverse-absolute-filepath
+C2	$PWD/raw/C2_1.fastq.gz	$PWD/raw/C2_2.fastq.gz
+C3	$PWD/raw/C3_1.fastq.gz	$PWD/raw/C3_2.fastq.gz
+C5	$PWD/raw/C5_1.fastq.gz	$PWD/raw/C5_2.fastq.gz
+C6	$PWD/raw/C6_1.fastq.gz	$PWD/raw/C6_2.fastq.gz
+C7	$PWD/raw/C7_1.fastq.gz	$PWD/raw/C7_2.fastq.gz
+C9	$PWD/raw/C9_1.fastq.gz	$PWD/raw/C9_2.fastq.gz
+C10	$PWD/raw/C10_1.fastq.gz	$PWD/raw/C10_2.fastq.gz
+H1	$PWD/raw/H1_1.fastq.gz	$PWD/raw/H1_2.fastq.gz
+H2	$PWD/raw/H2_1.fastq.gz	$PWD/raw/H2_2.fastq.gz
+H3	$PWD/raw/H3_1.fastq.gz	$PWD/raw/H3_2.fastq.gz
+H4	$PWD/raw/H4_1.fastq.gz	$PWD/raw/H4_2.fastq.gz
+H5	$PWD/raw/H5_1.fastq.gz	$PWD/raw/H5_2.fastq.gz
+H6	$PWD/raw/H6_1.fastq.gz	$PWD/raw/H6_2.fastq.gz

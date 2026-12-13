@@ -1,0 +1,22 @@
+Metric	Variable	R2	p	p_BH
+Bray-Curtis	pH	0.078	0.6692	0.7807
+Bray-Curtis	Moisture	0.336	0.1274	0.7807
+Bray-Curtis	Cl⁻	0.199	0.3289	0.7807
+Bray-Curtis	Na⁺	0.033	0.8526	0.8526
+Bray-Curtis	K⁺	0.158	0.4146	0.7807
+Bray-Curtis	Mg²⁺	0.115	0.5492	0.7807
+Bray-Curtis	Ca²⁺	0.099	0.5893	0.7807
+Weighted UniFrac	pH	0.177	0.3837	0.4886
+Weighted UniFrac	Moisture	0.073	0.6770	0.6770
+Weighted UniFrac	Cl⁻	0.367	0.0958	0.2865
+Weighted UniFrac	Na⁺	0.371	0.1228	0.2865
+Weighted UniFrac	K⁺	0.493	0.0388	0.2716
+Weighted UniFrac	Mg²⁺	0.251	0.2386	0.4176
+Weighted UniFrac	Ca²⁺	0.158	0.4188	0.4886
+Jaccard	pH	0.127	0.5060	0.8345
+Jaccard	Moisture	0.292	0.1799	0.8345
+Jaccard	Cl⁻	0.077	0.6746	0.8345
+Jaccard	Na⁺	0.056	0.7672	0.8345
+Jaccard	K⁺	0.180	0.3568	0.8345
+Jaccard	Mg²⁺	0.036	0.8345	0.8345
+Jaccard	Ca²⁺	0.075	0.6672	0.8345

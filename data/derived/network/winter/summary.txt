@@ -1,0 +1,2 @@
+Season	Samples	Taxa	Edges	Density
+Winter	6	500	2006	0.016080160320641284

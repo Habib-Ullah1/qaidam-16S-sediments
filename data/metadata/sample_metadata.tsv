@@ -1,0 +1,14 @@
+SampleID	Season	Type	Field_ID	Pore_water_method	pH	Moisture_pct	Cl_mgL	NO2_mgL	SO4_mgL	NO3_mgL	Li_mgL	Na_mgL	K_mgL	Mg_mgL	Ca_mgL	NO3_flag	Na_flag	Cl_flag	Used_in_envfit
+C2	Summer	Sediment	SW3B	Direct	6.4	14.3	204540.0	0	0	2030.0	0	99801.0	484.0	9178.0	19350.0	suspect_constant_2gL	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C3	Summer	Sediment	SW1C	Direct	6.6	14.2	196439.0	0	0	0	51.0	121162.0	488.0	4441.0	10158.0	ND	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C5	Summer	Sediment	SW2B	Extract	5.7	5.0	21316.0	0	0	0	0	11308.0	121.0	1864.0	2903.0	ND	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C6	Summer	Sediment	SW4B	Direct	6.4	14.6	215440.0	0	0	2022.0	0	0	0	17161.0	31996.0	suspect_constant_2gL	ND	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C7	Summer	Sediment	SW2A	Direct	6.1	29.1	216779.0	0	0	2034.0	25.0	63113.0	746.0	22971.0	28807.0	suspect_constant_2gL	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C9	Summer	Sediment	SW1B	Direct	6.3	26.6	143168.0	0	0	1962.0	141.0	66158.0	0	8668.0	18762.0	suspect_constant_2gL	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+C10	Summer	Sediment	SW4C	Direct	6.5	13.3	205156.0	0	0	2048.0	0	89256.0	683.0	12826.0	24787.0	suspect_constant_2gL	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+H1	Winter	Sediment	M2-3	Direct	6.6	11.0	425988.1	358.4	0	668.7	0	NA	204.9	29918.0	37895.4	ok	rejected_charge_imbalance	exceeds_plausible_solubility	pH;Moisture;Cl;Na;K;Mg;Ca
+H2	Winter	Sediment	M2-6	Extract	6.4	13.5	102500.1	80.4	0	94.4	0	129366.1	251.9	5322.3	13048.8	ok	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+H3	Winter	Sediment	M1-3	Direct	6.5	12.6	171517.5	107.0	827.6	11.8	0	201437.6	751.6	13118.9	13061.2	ok	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+H4	Winter	Sediment	3--2	Extract	5.8	26.0	18961.0	0	0	91.2	0	23631.8	79.6	1088.7	2762.9	ok	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+H5	Winter	Sediment	C-8	Extract	5.6	28.4	15686.2	0	0	89.9	0	18215.1	44.7	1066.3	2616.9	ok	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca
+H6	Winter	Sediment	4--2	Direct	6.3	28.9	152930.7	98.2	442.0	24.3	0	151357.3	414.1	11713.7	25038.8	ok	ok	ok	pH;Moisture;Cl;Na;K;Mg;Ca

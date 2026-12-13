@@ -1,0 +1,4 @@
+Metric	n	R2	F	p	PERMDISP_F	PERMDISP_p	basis	permutations
+Bray-Curtis	13	0.2433	3.5366	5e-04	0.0752	0.7889	QIIME2 distance matrix, 13 sediments	9999
+Weighted UniFrac	13	0.6525	20.652	0.0016	3.0992	0.0975	QIIME2 distance matrix, 13 sediments	9999
+Jaccard	13	0.1576	2.0578	0.001	0.0132	0.908	QIIME2 distance matrix, 13 sediments	9999

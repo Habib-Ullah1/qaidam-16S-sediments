@@ -1,0 +1,7 @@
+*.qza
+*.qzv
+qiime2_out/
+raw/
+.DS_Store
+.Rhistory
+__pycache__/
