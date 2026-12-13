@@ -107,10 +107,13 @@ Code (`scripts/`): MIT licence, see `LICENSE`. Data, results and figures: CC BY 
 
 ## Citation
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25141375
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25142936
 
-Ullah, H. (2026). Habib-Ullah1/qaidam-16S-sediments: v1.0.0 - version submitted to
-Frontiers in Microbiology. Zenodo. https://doi.org/10.5281/zenodo.25141375
+Ullah, H. (2026). Habib-Ullah1/qaidam-16S-sediments: v1.0.1 - reproducible figure
+pipeline. Zenodo. https://doi.org/10.5281/zenodo.25142936
+
+v1.0.1 is the version cited in the manuscript. The earlier release v1.0.0
+(https://doi.org/10.5281/zenodo.25141375) holds the same analysis and results.
 
 If you use this code or data, please also cite the article (citation to be added on
 publication).
